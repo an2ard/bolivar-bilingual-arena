@@ -24,7 +24,9 @@
           'Insistir en un error hasta resolverlo'
         ],
         explanation:
-          '"Beat around the bush" significa dar vueltas sobre un tema sin abordar el punto central por incomodidad o indecisión.'
+          '"Beat around the bush" significa dar vueltas sobre un tema sin abordar el punto central por incomodidad o indecisión.',
+        explanationEn:
+          '"Beat around the bush" means talking around a topic and avoiding the main point out of hesitation or discomfort.'
       },
       {
         id: 'enes-2',
@@ -39,7 +41,9 @@
           'Responder impulsivamente bajo presión'
         ],
         explanation:
-          '"Bite the bullet" expresa aceptar y enfrentar algo inevitable o incómodo con valentía y sin postergarlo más.'
+          '"Bite the bullet" expresa aceptar y enfrentar algo inevitable o incómodo con valentía y sin postergarlo más.',
+        explanationEn:
+          '"Bite the bullet" means bravely accepting and facing an unavoidable or uncomfortable situation instead of putting it off.'
       },
       {
         id: 'enes-3',
@@ -54,7 +58,9 @@
           'Dividir el trabajo equitativamente en equipo'
         ],
         explanation:
-          '"Cut corners" alude a tomar atajos que sacrifican la calidad o el rigor de un trabajo para acabar rápido o gastar menos.'
+          '"Cut corners" alude a tomar atajos que sacrifican la calidad o el rigor de un trabajo para acabar rápido o gastar menos.',
+        explanationEn:
+          '"Cut corners" refers to taking shortcuts that sacrifice quality or rigor just to finish faster or spend less effort.'
       },
       {
         id: 'enes-4',
@@ -69,7 +75,9 @@
           'Repetir un argumento ya conocido'
         ],
         explanation:
-          '"Hit the nail on the head" significa describir exactamente la causa o esencia de un problema con gran precisión.'
+          '"Hit the nail on the head" significa describir exactamente la causa o esencia de un problema con gran precisión.',
+        explanationEn:
+          '"Hit the nail on the head" means pinpointing the exact cause or core of an issue with complete accuracy.'
       },
       {
         id: 'enes-5',
@@ -84,7 +92,9 @@
           'Poner fin a una amistad de muchos años'
         ],
         explanation:
-          '"Break the ice" describe la acción de reducir la tensión inicial o timidez para facilitar el diálogo en un grupo.'
+          '"Break the ice" describe la acción de reducir la tensión inicial o timidez para facilitar el diálogo en un grupo.',
+        explanationEn:
+          '"Break the ice" describes easing initial tension or awkwardness so people feel comfortable starting a conversation.'
       },
       {
         id: 'enes-6',
@@ -99,7 +109,9 @@
           'Con frecuencia creciente cada semestre'
         ],
         explanation:
-          '"Once in a blue moon" indica que un suceso ocurre con poquísima frecuencia, casi de manera extraordinaria.'
+          '"Once in a blue moon" indica que un suceso ocurre con poquísima frecuencia, casi de manera extraordinaria.',
+        explanationEn:
+          '"Once in a blue moon" means an event happens very rarely, almost as an extraordinary exception.'
       },
       {
         id: 'enes-7',
@@ -114,7 +126,9 @@
           'Difícil de definir con criterios científicos'
         ],
         explanation:
-          '"Ubiquitous" proviene del latín ubique y describe algo tan extendido que está presente simultáneamente en casi todo lugar.'
+          '"Ubiquitous" proviene del latín ubique y describe algo tan extendido que está presente simultáneamente en casi todo lugar.',
+        explanationEn:
+          'Derived from Latin "ubique", "ubiquitous" describes something so widespread it seems to be present everywhere at once.'
       },
       {
         id: 'enes-8',
@@ -129,7 +143,9 @@
           'Redactado en un tono persuasivo'
         ],
         explanation:
-          '"Ambiguous" señala falta de precisión: una frase o dato puede entenderse de múltiples maneras. ¡Cuidado con confundirlo con "ambitious"!'
+          '"Ambiguous" señala falta de precisión: una frase o dato puede entenderse de múltiples maneras. ¡Cuidado con confundirlo con "ambitious"!',
+        explanationEn:
+          '"Ambiguous" indicates a lack of clarity where a statement can be interpreted in more than one way. Watch out for confusing it with "ambitious"!'
       },
       {
         id: 'enes-9',
@@ -144,7 +160,9 @@
           'Suponer un resultado sin verificarlo'
         ],
         explanation:
-          '"Corroborate" significa respaldar o confirmar una afirmación, hallazgo o testimonio aportando nueva evidencia.'
+          '"Corroborate" significa respaldar o confirmar una afirmación, hallazgo o testimonio aportando nueva evidencia.',
+        explanationEn:
+          '"Corroborate" means confirming or supporting a claim, finding, or account with additional evidence.'
       },
       {
         id: 'enes-10',
@@ -159,7 +177,9 @@
           'Irrelevante para el contexto histórico'
         ],
         explanation:
-          '"Ephemeral" describe aquello que dura muy poco tiempo, pasajero o fugaz frente a fenómenos duraderos.'
+          '"Ephemeral" describe aquello que dura muy poco tiempo, pasajero o fugaz frente a fenómenos duraderos.',
+        explanationEn:
+          '"Ephemeral" describes something short-lived, fleeting, or lasting for a very brief period of time.'
       },
       {
         id: 'enes-11',
@@ -174,7 +194,9 @@
           'Imitar una estrategia aplicada en otro país'
         ],
         explanation:
-          '"Mitigate" implica atenuar, suavizar o hacer menos dañino un riesgo, impacto o problema existente.'
+          '"Mitigate" implica atenuar, suavizar o hacer menos dañino un riesgo, impacto o problema existente.',
+        explanationEn:
+          '"Mitigate" means reducing the severity, harm, or negative impact of a risk or existing problem.'
       },
       {
         id: 'enes-12',
@@ -189,7 +211,9 @@
           'Rígido y apegado a tradiciones antiguas'
         ],
         explanation:
-          '"Pragmatic" se refiere a evaluar las situaciones con sentido práctico y realismo, priorizando lo que funciona en la realidad.'
+          '"Pragmatic" se refiere a evaluar las situaciones con sentido práctico y realismo, priorizando lo que funciona en la realidad.',
+        explanationEn:
+          '"Pragmatic" refers to dealing with problems practically and realistically, prioritizing workable outcomes over pure theory.'
       }
     ],
     'es-en': [
@@ -206,7 +230,9 @@
           'To let the cat out of the bag'
         ],
         explanation:
-          '"Between a rock and a hard place" es el idiom equivalente en inglés para describir un dilema con dos opciones igualmente difíciles.'
+          '"Between a rock and a hard place" es el idiom equivalente en inglés para describir un dilema con dos opciones igualmente difíciles.',
+        explanationEn:
+          '"Between a rock and a hard place" is the natural English idiom for facing a dilemma with two equally tough choices.'
       },
       {
         id: 'esen-2',
@@ -221,7 +247,9 @@
           'To keep an eye on'
         ],
         explanation:
-          'Mientras en español decimos "un ojo de la cara", el equivalente idiomático natural en inglés es "to cost an arm and a leg" (ser carísimo).'
+          'Mientras en español decimos "un ojo de la cara", el equivalente idiomático natural en inglés es "to cost an arm and a leg" (ser carísimo).',
+        explanationEn:
+          'While Spanish uses "an eye from the face", the natural English equivalent for something extremely expensive is "to cost an arm and a leg".'
       },
       {
         id: 'esen-3',
@@ -236,7 +264,9 @@
           'To drag one’s feet'
         ],
         explanation:
-          '"To put your foot in your mouth" significa decir algo indiscreto o inoportuno por error, exactamente como "meter la pata".'
+          '"To put your foot in your mouth" significa decir algo indiscreto o inoportuno por error, exactamente como "meter la pata".',
+        explanationEn:
+          '"To put your foot in your mouth" means accidentally saying something awkward or tactless—just like "meter la pata".'
       },
       {
         id: 'esen-4',
@@ -251,7 +281,9 @@
           'To be on the tip of one’s tongue'
         ],
         explanation:
-          '"Not to mince words" expresa hablar con total franqueza y sin rodeos, sin suavizar una crítica por cortesía.'
+          '"Not to mince words" expresa hablar con total franqueza y sin rodeos, sin suavizar una crítica por cortesía.',
+        explanationEn:
+          '"Not to mince words" means speaking bluntly and directly without softening criticism.'
       },
       {
         id: 'esen-5',
@@ -266,7 +298,9 @@
           'To pull someone’s leg'
         ],
         explanation:
-          '"To kill two birds with one stone" equivale directamente a resolver dos objetivos distintos mediante una sola acción.'
+          '"To kill two birds with one stone" equivale directamente a resolver dos objetivos distintos mediante una sola acción.',
+        explanationEn:
+          '"To kill two birds with one stone" directly means accomplishing two different goals with a single action.'
       },
       {
         id: 'esen-6',
@@ -281,7 +315,9 @@
           'To sleep on it'
         ],
         explanation:
-          '"To rest on one’s laurels" significa conformarse con éxitos pasados y dejar de esforzarse por seguir mejorando.'
+          '"To rest on one’s laurels" significa conformarse con éxitos pasados y dejar de esforzarse por seguir mejorando.',
+        explanationEn:
+          '"To rest on one’s laurels" means becoming complacent after past achievements and stopping your effort to improve.'
       },
       {
         id: 'esen-7',
@@ -296,7 +332,9 @@
           'Paraphrase'
         ],
         explanation:
-          '"Paradigm" designa un modelo, patrón o marco conceptual dominante que guía una disciplina o forma de pensar.'
+          '"Paradigm" designa un modelo, patrón o marco conceptual dominante que guía una disciplina o forma de pensar.',
+        explanationEn:
+          '"Paradigm" refers to a dominant model, pattern, or conceptual framework guiding a discipline or way of thinking.'
       },
       {
         id: 'esen-8',
@@ -311,7 +349,9 @@
           'Erratic'
         ],
         explanation:
-          '"Eloquent" describe a quien se expresa con fluidez, claridad y poder de persuasión. ("Elusive" es esquivo; "equivocal" es ambiguo).'
+          '"Eloquent" describe a quien se expresa con fluidez, claridad y poder de persuasión. ("Elusive" es esquivo; "equivocal" es ambiguo).',
+        explanationEn:
+          '"Eloquent" describes fluent, vivid, and persuasive expression. ("Elusive" means hard to catch; "equivocal" means ambiguous).'
       },
       {
         id: 'esen-9',
@@ -326,7 +366,9 @@
           'Unanimous'
         ],
         explanation:
-          '"Underlying" se usa en textos académicos para referirse a la base oculta o causa profunda que explica un fenómeno visible.'
+          '"Underlying" se usa en textos académicos para referirse a la base oculta o causa profunda que explica un fenómeno visible.',
+        explanationEn:
+          '"Underlying" is used in academic writing to refer to the fundamental, often hidden root cause beneath a visible phenomenon.'
       },
       {
         id: 'esen-10',
@@ -341,7 +383,9 @@
           'To sympathize'
         ],
         explanation:
-          '"To synthesize" implica integrar múltiples fuentes o ideas en un todo coherente, distinto de "scrutinize" (examinar minuciosamente).'
+          '"To synthesize" implica integrar múltiples fuentes o ideas en un todo coherente, distinto de "scrutinize" (examinar minuciosamente).',
+        explanationEn:
+          '"To synthesize" means combining multiple sources or ideas into a coherent whole, unlike "scrutinize" (to examine closely).'
       },
       {
         id: 'esen-11',
@@ -356,7 +400,9 @@
           'Relevance'
         ],
         explanation:
-          '"Resilience" es la capacidad de adaptarse y recuperarse frente a la adversidad. ("Reluctance" significa renuencia o falta de disposición).'
+          '"Resilience" es la capacidad de adaptarse y recuperarse frente a la adversidad. ("Reluctance" significa renuencia o falta de disposición).',
+        explanationEn:
+          '"Resilience" is the capacity to adapt and bounce back from adversity. ("Reluctance" means unwillingness or hesitation).'
       },
       {
         id: 'esen-12',
@@ -371,9 +417,151 @@
           'Dissipation'
         ],
         explanation:
-          '"Discrepancy" señala una diferencia o contradicción inesperada entre dos datos, cifras o versiones que deberían coincidir.'
+          '"Discrepancy" señala una diferencia o contradicción inesperada entre dos datos, cifras o versiones que deberían coincidir.',
+        explanationEn:
+          '"Discrepancy" points to an unexpected mismatch or inconsistency between two facts, figures, or accounts that should agree.'
       }
     ]
+  };
+
+  /**
+   * Diccionario bilingüe para toda la interfaz de usuario (ES / EN).
+   */
+  const UI_STRINGS = {
+    es: {
+      pageTitle: 'Bolívar Bilingual Arena — Agilidad Bilingüe EN ↔ ES',
+      langGroupAria: 'Idioma de la interfaz',
+      soundOnLabel: 'Sonido',
+      soundOffLabel: 'Silencio',
+      soundOnAria: 'Silenciar efectos de sonido',
+      soundOffAria: 'Activar efectos de sonido',
+      soundOnTitle: 'Sonido activado (clic para silenciar)',
+      soundOffTitle: 'Sonido silenciado (clic para activar)',
+
+      startHeading: 'Agilidad Mental Bilingüe',
+      startSubtitle:
+        'Domina <strong>12 desafíos</strong> de expresiones idiomáticas (<em>idioms</em>) y vocabulario académico avanzado antes de que el cronómetro llegue a cero.',
+      statsPreviewAria: 'Reglas del desafío',
+      chipQuestions: 'Preguntas',
+      chipPerTurn: 'Por turno',
+      chipStreakBonus: 'Bono por racha',
+      modeLabel: 'Selecciona tu dirección de combate:',
+      modeSelectorAria: 'Selector de modo bilingüe',
+      modeBadge1: 'MODO 01',
+      modeBadge2: 'MODO 02',
+      modeDescEnEs: 'Inglés a Español · Interpreta idioms y términos académicos en inglés.',
+      modeDescEsEn: 'Español a Inglés · Encuentra el equivalente preciso y natural en inglés.',
+      startBtn: 'Entrar a la Arena',
+      keyboardHint: 'Tip: Usa las teclas <kbd>1</kbd>–<kbd>4</kbd> para responder más rápido.',
+
+      streakTitle: 'Racha actual',
+      streakLabel: 'Racha',
+      scoreTitle: 'Puntaje acumulado',
+      scoreLabel: 'Puntos',
+      timerLabel: 'Tiempo restante',
+      categoryIdiom: 'Idiom',
+      categoryAcademic: 'Vocabulario Académico',
+      dirEnEs: 'Elige el significado en español',
+      dirEsEn: 'Elige el equivalente en inglés',
+      optionsAria: 'Opciones de respuesta',
+
+      feedbackCorrect: '✓ ¡Respuesta correcta!',
+      feedbackCorrectStreak: (n) => `✓ ¡Correcto! Racha x${n} 🔥`,
+      feedbackTimeout: '⏱ ¡Tiempo agotado!',
+      feedbackWrong: '✕ Respuesta incorrecta',
+      feedbackZeroPts: '+0 pts · Racha reiniciada',
+      nextBtn: 'Siguiente pregunta →',
+      finishBtn: 'Ver resultados finales →',
+
+      resultHeading: 'Desafío Completado',
+      finalScoreLabel: 'PUNTAJE FINAL',
+      statAccuracy: 'Aciertos',
+      statBestStreak: 'Mejor Racha',
+      statAvgSpeed: 'Velocidad Prom.',
+      reviewTitle: 'Resumen de aprendizaje',
+      reviewOk: '✓ Acierto',
+      reviewFail: '✕ Repasar',
+      restartBtn: '↻ Jugar de nuevo',
+      changeModeBtn: '⇄ Cambiar modo',
+
+      ranks: {
+        sBadge: 'RANGO S · VICTORIA MAGISTRAL',
+        sMsg: 'Dominio sobresaliente de idioms y léxico académico bajo presión.',
+        aBadge: 'RANGO A · VICTORIA ESTRATÉGICA',
+        aMsg: 'Gran agilidad bilingüe. Afina algunos matices y alcanzarás la perfección.',
+        bBadge: 'RANGO B · VICTORIA EN LA ARENA',
+        bMsg: '¡Partida ganada! Repasa las expresiones marcadas en rojo para subir de rango.',
+        cBadge: 'RANGO C · ENTRENAMIENTO PENDIENTE',
+        cMsg: 'Necesitas al menos 6 aciertos para ganar la partida. ¡Inténtalo de nuevo!'
+      }
+    },
+    en: {
+      pageTitle: 'Bolívar Bilingual Arena — Bilingual Agility EN ↔ ES',
+      langGroupAria: 'Interface language',
+      soundOnLabel: 'Sound',
+      soundOffLabel: 'Muted',
+      soundOnAria: 'Mute sound effects',
+      soundOffAria: 'Unmute sound effects',
+      soundOnTitle: 'Sound on (click to mute)',
+      soundOffTitle: 'Sound muted (click to unmute)',
+
+      startHeading: 'Bilingual Mental Agility',
+      startSubtitle:
+        'Master <strong>12 challenges</strong> featuring idioms and advanced academic vocabulary before the timer hits zero.',
+      statsPreviewAria: 'Challenge rules',
+      chipQuestions: 'Questions',
+      chipPerTurn: 'Per turn',
+      chipStreakBonus: 'Streak bonus',
+      modeLabel: 'Choose your challenge direction:',
+      modeSelectorAria: 'Bilingual mode selector',
+      modeBadge1: 'MODE 01',
+      modeBadge2: 'MODE 02',
+      modeDescEnEs: 'English to Spanish · Interpret English idioms and academic terms.',
+      modeDescEsEn: 'Spanish to English · Find the precise, natural English equivalent.',
+      startBtn: 'Enter the Arena',
+      keyboardHint: 'Tip: Press keys <kbd>1</kbd>–<kbd>4</kbd> to answer faster.',
+
+      streakTitle: 'Current streak',
+      streakLabel: 'Streak',
+      scoreTitle: 'Total score',
+      scoreLabel: 'Points',
+      timerLabel: 'Time left',
+      categoryIdiom: 'Idiom',
+      categoryAcademic: 'Academic Vocabulary',
+      dirEnEs: 'Choose the Spanish meaning',
+      dirEsEn: 'Choose the English equivalent',
+      optionsAria: 'Answer options',
+
+      feedbackCorrect: '✓ Correct answer!',
+      feedbackCorrectStreak: (n) => `✓ Correct! Streak x${n} 🔥`,
+      feedbackTimeout: '⏱ Time’s up!',
+      feedbackWrong: '✕ Incorrect answer',
+      feedbackZeroPts: '+0 pts · Streak reset',
+      nextBtn: 'Next question →',
+      finishBtn: 'View final results →',
+
+      resultHeading: 'Challenge Complete',
+      finalScoreLabel: 'FINAL SCORE',
+      statAccuracy: 'Accuracy',
+      statBestStreak: 'Best Streak',
+      statAvgSpeed: 'Avg. Speed',
+      reviewTitle: 'Learning summary',
+      reviewOk: '✓ Correct',
+      reviewFail: '✕ Review',
+      restartBtn: '↻ Play again',
+      changeModeBtn: '⇄ Change mode',
+
+      ranks: {
+        sBadge: 'RANK S · MASTERFUL VICTORY',
+        sMsg: 'Outstanding mastery of idioms and academic vocabulary under pressure.',
+        aBadge: 'RANK A · STRATEGIC VICTORY',
+        aMsg: 'Great bilingual agility. Refine a few nuances to reach perfection.',
+        bBadge: 'RANK B · ARENA VICTORY',
+        bMsg: 'Match won! Review the items marked in red to climb to a higher rank.',
+        cBadge: 'RANK C · TRAINING NEEDED',
+        cMsg: 'You need at least 6 correct answers to win the match. Try again!'
+      }
+    }
   };
 
   /* Referencias al DOM */
@@ -382,8 +570,15 @@
     quizScreen: document.getElementById('quiz-screen'),
     resultScreen: document.getElementById('result-screen'),
 
+    langSwitcher: document.querySelector('.lang-switcher'),
+    langButtons: Array.from(document.querySelectorAll('.lang-btn')),
     soundToggleBtn: document.getElementById('sound-toggle-btn'),
     soundLabel: document.querySelector('#sound-toggle-btn .sound-label'),
+
+    startSubtitle: document.getElementById('start-subtitle'),
+    statsPreview: document.getElementById('stats-preview'),
+    modeSelector: document.getElementById('mode-selector'),
+    keyboardHint: document.getElementById('keyboard-hint'),
 
     modeCards: Array.from(document.querySelectorAll('.mode-card')),
     startBtn: document.getElementById('start-btn'),
@@ -392,6 +587,7 @@
     progressIndicator: document.getElementById('progress-indicator'),
     streakBadge: document.getElementById('streak-badge'),
     streakValue: document.getElementById('streak-value'),
+    scoreBadge: document.getElementById('score-badge'),
     scoreValue: document.getElementById('score-value'),
 
     timerText: document.getElementById('timer-text'),
@@ -418,12 +614,15 @@
     finalAvgTime: document.getElementById('final-avg-time'),
     reviewList: document.getElementById('review-list'),
     restartBtn: document.getElementById('restart-btn'),
-    changeModeBtn: document.getElementById('change-mode-btn')
+    changeModeBtn: document.getElementById('change-mode-btn'),
+
+    i18nNodes: Array.from(document.querySelectorAll('[data-i18n]'))
   };
 
   /* Estado del juego */
   const state = {
     mode: 'en-es',
+    uiLang: loadLangPreference(),
     soundEnabled: loadSoundPreference(),
     questions: [],
     currentIndex: 0,
@@ -435,8 +634,30 @@
     questionStartMs: 0,
     timerId: null,
     isLocked: false,
+    lastFeedback: null,
     history: []
   };
+
+  function loadLangPreference() {
+    try {
+      const saved = localStorage.getItem('bolivar_arena_lang');
+      return saved === 'en' ? 'en' : 'es';
+    } catch {
+      return 'es';
+    }
+  }
+
+  function saveLangPreference(lang) {
+    try {
+      localStorage.setItem('bolivar_arena_lang', lang);
+    } catch {
+      // Ignorar si localStorage no está disponible
+    }
+  }
+
+  function t() {
+    return UI_STRINGS[state.uiLang] || UI_STRINGS.es;
+  }
 
   function loadSoundPreference() {
     try {
@@ -593,18 +814,91 @@
 
   function updateSoundButtonUI() {
     if (!dom.soundToggleBtn) return;
+    const strings = t();
     const isOn = state.soundEnabled;
     dom.soundToggleBtn.classList.toggle('is-muted', !isOn);
     dom.soundToggleBtn.setAttribute('aria-pressed', String(isOn));
     dom.soundToggleBtn.setAttribute(
       'aria-label',
-      isOn ? 'Silenciar efectos de sonido' : 'Activar efectos de sonido'
+      isOn ? strings.soundOnAria : strings.soundOffAria
     );
-    dom.soundToggleBtn.title = isOn
-      ? 'Sonido activado (clic para silenciar)'
-      : 'Sonido silenciado (clic para activar)';
+    dom.soundToggleBtn.title = isOn ? strings.soundOnTitle : strings.soundOffTitle;
     if (dom.soundLabel) {
-      dom.soundLabel.textContent = isOn ? 'Sonido' : 'Silencio';
+      dom.soundLabel.textContent = isOn ? strings.soundOnLabel : strings.soundOffLabel;
+    }
+  }
+
+  function applyStaticTranslations() {
+    const strings = t();
+    document.documentElement.lang = state.uiLang;
+    document.title = strings.pageTitle;
+
+    dom.langButtons.forEach((btn) => {
+      const isActive = btn.dataset.lang === state.uiLang;
+      btn.classList.toggle('active', isActive);
+      btn.setAttribute('aria-pressed', String(isActive));
+    });
+
+    if (dom.langSwitcher) dom.langSwitcher.setAttribute('aria-label', strings.langGroupAria);
+    if (dom.statsPreview) dom.statsPreview.setAttribute('aria-label', strings.statsPreviewAria);
+    if (dom.modeSelector) dom.modeSelector.setAttribute('aria-label', strings.modeSelectorAria);
+    if (dom.optionsGrid) dom.optionsGrid.setAttribute('aria-label', strings.optionsAria);
+
+    if (dom.streakBadge) dom.streakBadge.title = strings.streakTitle;
+    if (dom.scoreBadge) dom.scoreBadge.title = strings.scoreTitle;
+
+    dom.i18nNodes.forEach((node) => {
+      const key = node.dataset.i18n;
+      if (typeof strings[key] === 'string') {
+        node.textContent = strings[key];
+      }
+    });
+
+    if (dom.startSubtitle) dom.startSubtitle.innerHTML = strings.startSubtitle;
+    if (dom.keyboardHint) dom.keyboardHint.innerHTML = strings.keyboardHint;
+
+    updateSoundButtonUI();
+  }
+
+  function refreshActiveQuestionLanguage() {
+    const current = state.questions[state.currentIndex];
+    if (!current) return;
+    const strings = t();
+    const isAcademic = current.category !== 'Idiom';
+
+    dom.categoryBadge.textContent = isAcademic ? strings.categoryAcademic : strings.categoryIdiom;
+    dom.promptDirection.textContent = state.mode === 'en-es' ? strings.dirEnEs : strings.dirEsEn;
+
+    if (state.lastFeedback && !dom.feedbackBox.hidden) {
+      renderFeedbackContent(state.lastFeedback);
+    }
+  }
+
+  function refreshResultsLanguage() {
+    const strings = t();
+    const rank = getPerformanceRank(state.correctCount);
+    dom.rankBadge.textContent = rank.badge;
+    dom.resultMessage.textContent = rank.message;
+
+    const badges = dom.reviewList.querySelectorAll('.review-badge');
+    badges.forEach((badge, idx) => {
+      const entry = state.history[idx];
+      if (!entry) return;
+      badge.textContent = entry.isCorrect ? strings.reviewOk : strings.reviewFail;
+    });
+  }
+
+  function setUiLanguage(lang) {
+    if (lang !== 'es' && lang !== 'en') return;
+    state.uiLang = lang;
+    saveLangPreference(lang);
+    applyStaticTranslations();
+
+    if (!dom.quizScreen.hidden && state.questions.length > 0) {
+      refreshActiveQuestionLanguage();
+    }
+    if (!dom.resultScreen.hidden && state.history.length > 0) {
+      refreshResultsLanguage();
     }
   }
 
@@ -674,6 +968,7 @@
     state.correctCount = 0;
     state.totalResponseSeconds = 0;
     state.isLocked = false;
+    state.lastFeedback = null;
     state.history = [];
 
     dom.modeIndicator.textContent = formatModeLabel(state.mode);
@@ -693,16 +988,17 @@
   function renderQuestion() {
     stopTimer();
     state.isLocked = false;
+    state.lastFeedback = null;
 
     const current = state.questions[state.currentIndex];
+    const strings = t();
     updateHud();
 
     // Metadatos y prompt
     const isAcademic = current.category !== 'Idiom';
-    dom.categoryBadge.textContent = current.category;
+    dom.categoryBadge.textContent = isAcademic ? strings.categoryAcademic : strings.categoryIdiom;
     dom.categoryBadge.classList.toggle('is-academic', isAcademic);
-    dom.promptDirection.textContent =
-      state.mode === 'en-es' ? 'Elige el significado en español' : 'Elige el equivalente en inglés';
+    dom.promptDirection.textContent = state.mode === 'en-es' ? strings.dirEnEs : strings.dirEsEn;
 
     dom.questionPrompt.textContent = current.prompt;
     dom.questionContext.textContent = current.context;
@@ -816,7 +1112,6 @@
     }
 
     updateHud();
-    soundEngine.playTimeout();
 
     state.history.push({
       prompt: current.prompt,
@@ -828,7 +1123,8 @@
       isCorrect,
       isTimeout: false,
       earnedPoints,
-      explanation: current.explanation
+      explanation: current.explanation,
+      explanationEn: current.explanationEn
     });
   }
 
@@ -863,32 +1159,42 @@
       isCorrect: false,
       isTimeout: true,
       earnedPoints: 0,
-      explanation: current.explanation
+      explanation: current.explanation,
+      explanationEn: current.explanationEn
     });
   }
 
   /* Retroalimentación inmediata */
-  function showFeedback({ isCorrect, isTimeout, earnedPoints, explanation }) {
+  function renderFeedbackContent(feedback) {
+    const strings = t();
+    const { isCorrect, isTimeout, earnedPoints, explanation, explanationEn } = feedback;
+
     dom.feedbackBox.hidden = false;
     dom.feedbackBox.classList.remove('is-correct', 'is-wrong');
     dom.feedbackBox.classList.add(isCorrect ? 'is-correct' : 'is-wrong');
 
     if (isCorrect) {
       dom.feedbackStatus.textContent =
-        state.streak >= 3 ? `✓ ¡Correcto! Racha x${state.streak} 🔥` : '✓ ¡Respuesta correcta!';
+        state.streak >= 3 ? strings.feedbackCorrectStreak(state.streak) : strings.feedbackCorrect;
       dom.feedbackPoints.textContent = `+${earnedPoints} pts`;
     } else if (isTimeout) {
-      dom.feedbackStatus.textContent = '⏱ ¡Tiempo agotado!';
-      dom.feedbackPoints.textContent = '+0 pts · Racha reiniciada';
+      dom.feedbackStatus.textContent = strings.feedbackTimeout;
+      dom.feedbackPoints.textContent = strings.feedbackZeroPts;
     } else {
-      dom.feedbackStatus.textContent = '✕ Respuesta incorrecta';
-      dom.feedbackPoints.textContent = '+0 pts · Racha reiniciada';
+      dom.feedbackStatus.textContent = strings.feedbackWrong;
+      dom.feedbackPoints.textContent = strings.feedbackZeroPts;
     }
 
-    dom.feedbackExplanation.textContent = explanation;
+    dom.feedbackExplanation.textContent =
+      state.uiLang === 'en' && explanationEn ? explanationEn : explanation;
 
     const isLast = state.currentIndex >= TOTAL_QUESTIONS - 1;
-    dom.nextBtn.textContent = isLast ? 'Ver resultados finales →' : 'Siguiente pregunta →';
+    dom.nextBtn.textContent = isLast ? strings.finishBtn : strings.nextBtn;
+  }
+
+  function showFeedback(feedback) {
+    state.lastFeedback = feedback;
+    renderFeedbackContent(feedback);
   }
 
   function advanceQuestion() {
@@ -902,38 +1208,24 @@
 
   /* Pantalla final */
   function getPerformanceRank(correctCount) {
+    const r = t().ranks;
     if (correctCount >= 11) {
-      return {
-        won: true,
-        badge: 'RANGO S · VICTORIA MAGISTRAL',
-        message: 'Dominio sobresaliente de idioms y léxico académico bajo presión.'
-      };
+      return { won: true, badge: r.sBadge, message: r.sMsg };
     }
     if (correctCount >= 8) {
-      return {
-        won: true,
-        badge: 'RANGO A · VICTORIA ESTRATÉGICA',
-        message: 'Gran agilidad bilingüe. Afina algunos matices y alcanzarás la perfección.'
-      };
+      return { won: true, badge: r.aBadge, message: r.aMsg };
     }
     if (correctCount >= 6) {
-      return {
-        won: true,
-        badge: 'RANGO B · VICTORIA EN LA ARENA',
-        message: '¡Partida ganada! Repasa las expresiones marcadas en rojo para subir de rango.'
-      };
+      return { won: true, badge: r.bBadge, message: r.bMsg };
     }
-    return {
-      won: false,
-      badge: 'RANGO C · ENTRENAMIENTO PENDIENTE',
-      message: 'Necesitas al menos 6 aciertos para ganar la partida. ¡Inténtalo de nuevo!'
-    };
+    return { won: false, badge: r.cBadge, message: r.cMsg };
   }
 
   function renderResults() {
     stopTimer();
     showScreen(dom.resultScreen);
 
+    const strings = t();
     const rank = getPerformanceRank(state.correctCount);
     const avgTime = state.totalResponseSeconds / TOTAL_QUESTIONS;
 
@@ -968,7 +1260,7 @@
 
       const badge = document.createElement('span');
       badge.className = `review-badge ${entry.isCorrect ? 'ok' : 'fail'}`;
-      badge.textContent = entry.isCorrect ? '✓ Acierto' : '✕ Repasar';
+      badge.textContent = entry.isCorrect ? strings.reviewOk : strings.reviewFail;
 
       li.append(info, badge);
       dom.reviewList.appendChild(li);
@@ -976,9 +1268,13 @@
   }
 
   /* Eventos */
-  updateSoundButtonUI();
+  applyStaticTranslations();
   ['pointerdown', 'keydown'].forEach((evt) => {
     document.addEventListener(evt, () => soundEngine.unlock(), { once: true, passive: true });
+  });
+
+  dom.langButtons.forEach((btn) => {
+    btn.addEventListener('click', () => setUiLanguage(btn.dataset.lang));
   });
 
   if (dom.soundToggleBtn) {
