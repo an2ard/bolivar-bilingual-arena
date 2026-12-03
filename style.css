@@ -119,6 +119,63 @@ body {
   gap: 10px;
 }
 
+.header-top-bar {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.sound-toggle {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 13px;
+  border-radius: 999px;
+  background: rgba(0, 229, 255, 0.1);
+  border: 1px solid rgba(0, 229, 255, 0.35);
+  color: var(--neon-cyan);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  box-shadow: 0 0 16px rgba(0, 229, 255, 0.14);
+  transition: transform var(--transition-fast), border-color var(--transition-fast), background var(--transition-fast), color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.sound-toggle:hover {
+  transform: translateY(-1px);
+  border-color: var(--neon-cyan);
+  box-shadow: 0 0 20px rgba(0, 229, 255, 0.28);
+}
+
+.sound-toggle:focus-visible {
+  outline: 2px solid var(--neon-cyan);
+  outline-offset: 2px;
+}
+
+.sound-toggle .sound-icon-off {
+  display: none;
+}
+
+.sound-toggle.is-muted {
+  background: rgba(255, 59, 107, 0.1);
+  border-color: rgba(255, 59, 107, 0.36);
+  color: var(--neon-red);
+  box-shadow: none;
+}
+
+.sound-toggle.is-muted .sound-icon-on {
+  display: none;
+}
+
+.sound-toggle.is-muted .sound-icon-off {
+  display: block;
+}
+
 .brand-pill {
   display: inline-flex;
   align-items: center;
@@ -960,5 +1017,10 @@ kbd {
   .hud-left,
   .hud-right {
     justify-content: space-between;
+  }
+
+  .header-top-bar {
+    flex-wrap: wrap;
+    justify-content: center;
   }
 }

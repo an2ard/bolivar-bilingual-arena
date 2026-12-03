@@ -382,6 +382,9 @@
     quizScreen: document.getElementById('quiz-screen'),
     resultScreen: document.getElementById('result-screen'),
 
+    soundToggleBtn: document.getElementById('sound-toggle-btn'),
+    soundLabel: document.querySelector('#sound-toggle-btn .sound-label'),
+
     modeCards: Array.from(document.querySelectorAll('.mode-card')),
     startBtn: document.getElementById('start-btn'),
 
@@ -421,6 +424,7 @@
   /* Estado del juego */
   const state = {
     mode: 'en-es',
+    soundEnabled: loadSoundPreference(),
     questions: [],
     currentIndex: 0,
     score: 0,
@@ -433,6 +437,150 @@
     isLocked: false,
     history: []
   };
+
+  function loadSoundPreference() {
+    try {
+      const saved = localStorage.getItem('bolivar_arena_sound');
+      return saved === null ? true : saved === 'true';
+    } catch {
+      return true;
+    }
+  }
+
+  function saveSoundPreference(enabled) {
+    try {
+      localStorage.setItem('bolivar_arena_sound', String(enabled));
+    } catch {
+      // Ignorar si localStorage no está disponible
+    }
+  }
+
+  /**
+   * Motor de sonido dinámico basado en Web Audio API (sin archivos externos).
+   */
+  const soundEngine = (() => {
+    let audioCtx = null;
+
+    function getContext() {
+      if (typeof window === 'undefined') return null;
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return null;
+      if (!audioCtx) {
+        audioCtx = new AudioCtx();
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume().catch(() => {});
+      }
+      return audioCtx;
+    }
+
+    function playTone({ freq, endFreq, type = 'sine', startOffset = 0, duration = 0.16, peakGain = 0.16, filterFreq = null }) {
+      if (!state.soundEnabled) return;
+      const ctx = getContext();
+      if (!ctx) return;
+
+      const now = ctx.currentTime + startOffset;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, now);
+      if (endFreq && endFreq !== freq) {
+        osc.frequency.exponentialRampToValueAtTime(endFreq, now + duration);
+      }
+
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.linearRampToValueAtTime(peakGain, now + 0.015);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+      if (filterFreq) {
+        const filter = ctx.createBiquadFilter();
+        filter.type = 'lowpass';
+        filter.frequency.setValueAtTime(filterFreq, now);
+        osc.connect(filter);
+        filter.connect(gain);
+      } else {
+        osc.connect(gain);
+      }
+
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + duration + 0.02);
+    }
+
+    return {
+      unlock() {
+        getContext();
+      },
+      playToggleOn() {
+        playTone({ freq: 587.33, endFreq: 783.99, type: 'sine', duration: 0.12, peakGain: 0.12 });
+      },
+      playCorrect(streak = 1) {
+        // Sube sutilmente la tonalidad según la racha activa (tope en x6)
+        const semitoneBoost = Math.min(streak - 1, 5);
+        const factor = Math.pow(2, semitoneBoost / 12);
+        playTone({ freq: 523.25 * factor, type: 'triangle', startOffset: 0, duration: 0.11, peakGain: 0.16 });
+        playTone({ freq: 659.25 * factor, type: 'triangle', startOffset: 0.07, duration: 0.12, peakGain: 0.16 });
+        playTone({ freq: 783.99 * factor, type: 'sine', startOffset: 0.14, duration: 0.2, peakGain: 0.14 });
+      },
+      playWrong() {
+        playTone({ freq: 240, endFreq: 185, type: 'sawtooth', startOffset: 0, duration: 0.14, peakGain: 0.12, filterFreq: 850 });
+        playTone({ freq: 180, endFreq: 130, type: 'sawtooth', startOffset: 0.12, duration: 0.2, peakGain: 0.12, filterFreq: 700 });
+      },
+      playTimeout() {
+        playTone({ freq: 440, type: 'square', startOffset: 0, duration: 0.09, peakGain: 0.08, filterFreq: 1200 });
+        playTone({ freq: 370, type: 'square', startOffset: 0.12, duration: 0.09, peakGain: 0.08, filterFreq: 1100 });
+        playTone({ freq: 277.18, endFreq: 210, type: 'triangle', startOffset: 0.24, duration: 0.24, peakGain: 0.14 });
+      },
+      playVictory() {
+        const fanfare = [
+          { freq: 523.25, offset: 0, dur: 0.13 },
+          { freq: 659.25, offset: 0.11, dur: 0.13 },
+          { freq: 783.99, offset: 0.22, dur: 0.14 },
+          { freq: 1046.5, offset: 0.34, dur: 0.42 }
+        ];
+        fanfare.forEach((note) => {
+          playTone({
+            freq: note.freq,
+            type: 'triangle',
+            startOffset: note.offset,
+            duration: note.dur,
+            peakGain: 0.17
+          });
+        });
+        // Armónico cálido final
+        playTone({ freq: 659.25, type: 'sine', startOffset: 0.34, duration: 0.42, peakGain: 0.1 });
+        playTone({ freq: 783.99, type: 'sine', startOffset: 0.34, duration: 0.42, peakGain: 0.1 });
+      }
+    };
+  })();
+
+  function updateSoundButtonUI() {
+    if (!dom.soundToggleBtn) return;
+    const isOn = state.soundEnabled;
+    dom.soundToggleBtn.classList.toggle('is-muted', !isOn);
+    dom.soundToggleBtn.setAttribute('aria-pressed', String(isOn));
+    dom.soundToggleBtn.setAttribute(
+      'aria-label',
+      isOn ? 'Silenciar efectos de sonido' : 'Activar efectos de sonido'
+    );
+    dom.soundToggleBtn.title = isOn
+      ? 'Sonido activado (clic para silenciar)'
+      : 'Sonido silenciado (clic para activar)';
+    if (dom.soundLabel) {
+      dom.soundLabel.textContent = isOn ? 'Sonido' : 'Silencio';
+    }
+  }
+
+  function toggleSound() {
+    state.soundEnabled = !state.soundEnabled;
+    saveSoundPreference(state.soundEnabled);
+    updateSoundButtonUI();
+    if (state.soundEnabled) {
+      soundEngine.unlock();
+      soundEngine.playToggleOn();
+    }
+  }
 
   /* Utilidades */
   function shuffleArray(items) {
@@ -475,6 +623,7 @@
 
   /* Inicio de partida */
   function startGame() {
+    soundEngine.unlock();
     stopTimer();
     const rawDeck = QUESTION_BANK[state.mode].slice(0, TOTAL_QUESTIONS);
 
@@ -624,11 +773,14 @@
       const streakBonus = (state.streak - 1) * 15;
       earnedPoints = 100 + speedBonus + streakBonus;
       state.score += earnedPoints;
+      soundEngine.playCorrect(state.streak);
     } else {
       state.streak = 0;
+      soundEngine.playWrong();
     }
 
     updateHud();
+    soundEngine.playTimeout();
 
     state.history.push({
       prompt: current.prompt,
@@ -663,6 +815,7 @@
     });
 
     updateHud();
+    soundEngine.playTimeout();
 
     state.history.push({
       prompt: current.prompt,
@@ -715,25 +868,29 @@
   function getPerformanceRank(correctCount) {
     if (correctCount >= 11) {
       return {
-        badge: 'RANGO S · MAESTRO BILINGÜE',
+        won: true,
+        badge: 'RANGO S · VICTORIA MAGISTRAL',
         message: 'Dominio sobresaliente de idioms y léxico académico bajo presión.'
       };
     }
     if (correctCount >= 8) {
       return {
-        badge: 'RANGO A · ESTRATEGA ACADÉMICO',
+        won: true,
+        badge: 'RANGO A · VICTORIA ESTRATÉGICA',
         message: 'Gran agilidad bilingüe. Afina algunos matices y alcanzarás la perfección.'
       };
     }
-    if (correctCount >= 5) {
+    if (correctCount >= 6) {
       return {
-        badge: 'RANGO B · COMPETIDOR ÁGIL',
-        message: 'Buen progreso. Repasa las expresiones marcadas en rojo para subir de nivel.'
+        won: true,
+        badge: 'RANGO B · VICTORIA EN LA ARENA',
+        message: '¡Partida ganada! Repasa las expresiones marcadas en rojo para subir de rango.'
       };
     }
     return {
-      badge: 'RANGO C · APRENDIZ EN ASCENSO',
-      message: 'Cada ronda entrena tu reflejo bilingüe. ¡Inténtalo de nuevo y supera tu marca!'
+      won: false,
+      badge: 'RANGO C · ENTRENAMIENTO PENDIENTE',
+      message: 'Necesitas al menos 6 aciertos para ganar la partida. ¡Inténtalo de nuevo!'
     };
   }
 
@@ -743,6 +900,12 @@
 
     const rank = getPerformanceRank(state.correctCount);
     const avgTime = state.totalResponseSeconds / TOTAL_QUESTIONS;
+
+    if (rank.won) {
+      soundEngine.playVictory();
+    } else {
+      soundEngine.playWrong();
+    }
 
     dom.rankBadge.textContent = rank.badge;
     dom.resultMessage.textContent = rank.message;
@@ -777,6 +940,11 @@
   }
 
   /* Eventos */
+  updateSoundButtonUI();
+  if (dom.soundToggleBtn) {
+    dom.soundToggleBtn.addEventListener('click', toggleSound);
+  }
+
   dom.modeCards.forEach((card) => {
     card.addEventListener('click', () => selectMode(card.dataset.mode));
   });
