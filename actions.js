@@ -460,25 +460,47 @@
    */
   const soundEngine = (() => {
     let audioCtx = null;
+    let masterGain = null;
+    let unlocked = false;
 
-    function getContext() {
+    function createContext() {
       if (typeof window === 'undefined') return null;
       const AudioCtx = window.AudioContext || window.webkitAudioContext;
       if (!AudioCtx) return null;
       if (!audioCtx) {
         audioCtx = new AudioCtx();
-      }
-      if (audioCtx.state === 'suspended') {
-        audioCtx.resume().catch(() => {});
+        masterGain = audioCtx.createGain();
+        masterGain.gain.value = 0.75;
+        masterGain.connect(audioCtx.destination);
       }
       return audioCtx;
     }
 
-    function playTone({ freq, endFreq, type = 'sine', startOffset = 0, duration = 0.16, peakGain = 0.16, filterFreq = null }) {
-      if (!state.soundEnabled) return;
-      const ctx = getContext();
-      if (!ctx) return;
+    function unlock() {
+      const ctx = createContext();
+      if (!ctx) return Promise.resolve(null);
 
+      if (!unlocked) {
+        try {
+          // Desbloqueo silencioso requerido por Safari / WebKit
+          const buffer = ctx.createBuffer(1, 1, 22050);
+          const source = ctx.createBufferSource();
+          source.buffer = buffer;
+          source.connect(ctx.destination);
+          source.start(0);
+          unlocked = true;
+        } catch {
+          // Continuar con resume() estándar
+        }
+      }
+
+      if (ctx.state === 'suspended') {
+        return ctx.resume().then(() => ctx).catch(() => ctx);
+      }
+      return Promise.resolve(ctx);
+    }
+
+    function scheduleTone(ctx, { freq, endFreq, type = 'sine', startOffset = 0, duration = 0.18, peakGain = 0.32, filterFreq = null }) {
       const now = ctx.currentTime + startOffset;
       const osc = ctx.createOscillator();
       const gain = ctx.createGain();
@@ -489,8 +511,12 @@
         osc.frequency.exponentialRampToValueAtTime(endFreq, now + duration);
       }
 
+      const attack = Math.min(0.015, duration * 0.2);
+      const sustainEnd = Math.max(attack + 0.01, duration * 0.45);
+
       gain.gain.setValueAtTime(0.0001, now);
-      gain.gain.linearRampToValueAtTime(peakGain, now + 0.015);
+      gain.gain.linearRampToValueAtTime(peakGain, now + attack);
+      gain.gain.setValueAtTime(peakGain, now + sustainEnd);
       gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
 
       if (filterFreq) {
@@ -503,54 +529,64 @@
         osc.connect(gain);
       }
 
-      gain.connect(ctx.destination);
+      gain.connect(masterGain || ctx.destination);
       osc.start(now);
-      osc.stop(now + duration + 0.02);
+      osc.stop(now + duration + 0.03);
+    }
+
+    function playSequence(notes) {
+      if (!state.soundEnabled) return;
+      const ctx = createContext();
+      if (!ctx) return;
+
+      if (ctx.state === 'running') {
+        notes.forEach((note) => scheduleTone(ctx, note));
+      } else {
+        unlock().then((readyCtx) => {
+          if (!readyCtx || !state.soundEnabled) return;
+          notes.forEach((note) => scheduleTone(readyCtx, note));
+        });
+      }
     }
 
     return {
-      unlock() {
-        getContext();
-      },
+      unlock,
       playToggleOn() {
-        playTone({ freq: 587.33, endFreq: 783.99, type: 'sine', duration: 0.12, peakGain: 0.12 });
+        playSequence([
+          { freq: 587.33, endFreq: 880, type: 'triangle', duration: 0.14, peakGain: 0.28 }
+        ]);
       },
       playCorrect(streak = 1) {
-        // Sube sutilmente la tonalidad según la racha activa (tope en x6)
         const semitoneBoost = Math.min(streak - 1, 5);
         const factor = Math.pow(2, semitoneBoost / 12);
-        playTone({ freq: 523.25 * factor, type: 'triangle', startOffset: 0, duration: 0.11, peakGain: 0.16 });
-        playTone({ freq: 659.25 * factor, type: 'triangle', startOffset: 0.07, duration: 0.12, peakGain: 0.16 });
-        playTone({ freq: 783.99 * factor, type: 'sine', startOffset: 0.14, duration: 0.2, peakGain: 0.14 });
+        playSequence([
+          { freq: 523.25 * factor, type: 'triangle', startOffset: 0, duration: 0.12, peakGain: 0.32 },
+          { freq: 659.25 * factor, type: 'triangle', startOffset: 0.075, duration: 0.13, peakGain: 0.32 },
+          { freq: 783.99 * factor, type: 'sine', startOffset: 0.15, duration: 0.24, peakGain: 0.34 }
+        ]);
       },
       playWrong() {
-        playTone({ freq: 240, endFreq: 185, type: 'sawtooth', startOffset: 0, duration: 0.14, peakGain: 0.12, filterFreq: 850 });
-        playTone({ freq: 180, endFreq: 130, type: 'sawtooth', startOffset: 0.12, duration: 0.2, peakGain: 0.12, filterFreq: 700 });
+        playSequence([
+          { freq: 240, endFreq: 185, type: 'sawtooth', startOffset: 0, duration: 0.16, peakGain: 0.26, filterFreq: 950 },
+          { freq: 185, endFreq: 130, type: 'sawtooth', startOffset: 0.13, duration: 0.24, peakGain: 0.26, filterFreq: 800 }
+        ]);
       },
       playTimeout() {
-        playTone({ freq: 440, type: 'square', startOffset: 0, duration: 0.09, peakGain: 0.08, filterFreq: 1200 });
-        playTone({ freq: 370, type: 'square', startOffset: 0.12, duration: 0.09, peakGain: 0.08, filterFreq: 1100 });
-        playTone({ freq: 277.18, endFreq: 210, type: 'triangle', startOffset: 0.24, duration: 0.24, peakGain: 0.14 });
+        playSequence([
+          { freq: 440, type: 'square', startOffset: 0, duration: 0.1, peakGain: 0.18, filterFreq: 1400 },
+          { freq: 370, type: 'square', startOffset: 0.12, duration: 0.1, peakGain: 0.18, filterFreq: 1300 },
+          { freq: 277.18, endFreq: 196, type: 'triangle', startOffset: 0.24, duration: 0.28, peakGain: 0.3 }
+        ]);
       },
       playVictory() {
-        const fanfare = [
-          { freq: 523.25, offset: 0, dur: 0.13 },
-          { freq: 659.25, offset: 0.11, dur: 0.13 },
-          { freq: 783.99, offset: 0.22, dur: 0.14 },
-          { freq: 1046.5, offset: 0.34, dur: 0.42 }
-        ];
-        fanfare.forEach((note) => {
-          playTone({
-            freq: note.freq,
-            type: 'triangle',
-            startOffset: note.offset,
-            duration: note.dur,
-            peakGain: 0.17
-          });
-        });
-        // Armónico cálido final
-        playTone({ freq: 659.25, type: 'sine', startOffset: 0.34, duration: 0.42, peakGain: 0.1 });
-        playTone({ freq: 783.99, type: 'sine', startOffset: 0.34, duration: 0.42, peakGain: 0.1 });
+        playSequence([
+          { freq: 523.25, type: 'triangle', startOffset: 0, duration: 0.14, peakGain: 0.34 },
+          { freq: 659.25, type: 'triangle', startOffset: 0.11, duration: 0.14, peakGain: 0.34 },
+          { freq: 783.99, type: 'triangle', startOffset: 0.22, duration: 0.15, peakGain: 0.34 },
+          { freq: 1046.5, type: 'triangle', startOffset: 0.34, duration: 0.48, peakGain: 0.36 },
+          { freq: 659.25, type: 'sine', startOffset: 0.34, duration: 0.48, peakGain: 0.22 },
+          { freq: 783.99, type: 'sine', startOffset: 0.34, duration: 0.48, peakGain: 0.22 }
+        ]);
       }
     };
   })();
@@ -941,6 +977,10 @@
 
   /* Eventos */
   updateSoundButtonUI();
+  ['pointerdown', 'keydown'].forEach((evt) => {
+    document.addEventListener(evt, () => soundEngine.unlock(), { once: true, passive: true });
+  });
+
   if (dom.soundToggleBtn) {
     dom.soundToggleBtn.addEventListener('click', toggleSound);
   }
